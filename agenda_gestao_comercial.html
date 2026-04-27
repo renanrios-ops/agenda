@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agenda de Gestão Comercial — Appmax</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0F0F0E;
+  --surface: #181817;
+  --surface2: #222220;
+  --border: #2A2A28;
+  --border2: #333331;
+  --text: #E8E6E0;
+  --text2: #9A9890;
+  --text3: #5C5A55;
+  --accent: #C8B89A;
+  --accent2: #8B7355;
+
+  --green: #2D6A4F;
+  --green-light: #40916C;
+  --green-bg: #0D2B1F;
+  --green-text: #74C69D;
+
+  --blue: #1A4A6B;
+  --blue-light: #2979B0;
+  --blue-bg: #081929;
+  --blue-text: #74B3E8;
+
+  --purple: #3D2B6B;
+  --purple-light: #6B4EAE;
+  --purple-bg: #1A1129;
+  --purple-text: #B39DDB;
+
+  --orange: #6B3A1F;
+  --orange-light: #B05C2A;
+  --orange-bg: #291408;
+  --orange-text: #E8A87C;
+
+  --yellow: #5C4A0D;
+  --yellow-bg: #221B04;
+  --yellow-text: #D4A843;
+
+  --gray-bg: #1A1A18;
+  --gray-text: #7A7870;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* NAV */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(15,15,14,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  height: 52px;
+}
+.nav-logo {
+  font-family: 'DM Serif Display', serif;
+  font-size: 16px;
+  color: var(--accent);
+  margin-right: 40px;
+  white-space: nowrap;
+}
+.nav-links {
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav-links::-webkit-scrollbar { display: none; }
+.nav-link {
+  padding: 0 16px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text3);
+  cursor: pointer;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: all .2s;
+  text-decoration: none;
+}
+.nav-link:hover { color: var(--text2); }
+.nav-link.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* HERO */
+.hero {
+  padding: 80px 40px 60px;
+  max-width: 1200px;
+  margin: 0 auto;
+  border-bottom: 1px solid var(--border);
+}
+.hero-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--accent2);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.hero h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(36px, 5vw, 56px);
+  line-height: 1.1;
+  color: var(--text);
+  margin-bottom: 16px;
+}
+.hero h1 em {
+  font-style: italic;
+  color: var(--accent);
+}
+.hero-sub {
+  font-size: 16px;
+  color: var(--text2);
+  max-width: 560px;
+  margin-bottom: 32px;
+}
+.hero-meta {
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+.meta-item { display: flex; flex-direction: column; gap: 3px; }
+.meta-label { font-size: 11px; color: var(--text3); font-family: 'DM Mono', monospace; text-transform: uppercase; letter-spacing: .08em; }
+.meta-val { font-size: 14px; font-weight: 600; color: var(--text); }
+
+/* SECTIONS */
+.section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 60px 40px;
+  border-bottom: 1px solid var(--border);
+}
+.section-header {
+  margin-bottom: 40px;
+}
+.section-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--accent2);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.section-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 28px;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+.section-desc {
+  font-size: 14px;
+  color: var(--text2);
+  max-width: 640px;
+  line-height: 1.7;
+}
+
+/* TABS */
+.tab-bar {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+.tab-btn {
+  padding: 7px 16px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid var(--border2);
+  background: var(--surface);
+  color: var(--text2);
+  transition: all .15s;
+  font-family: 'Instrument Sans', sans-serif;
+}
+.tab-btn:hover { border-color: var(--border2); color: var(--text); }
+.tab-btn.active { background: var(--green-bg); border-color: var(--green-light); color: var(--green-text); }
+.tab-btn.active.closer { background: var(--purple-bg); border-color: var(--purple-light); color: var(--purple-text); }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* WEEK GRID */
+.week-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0,1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.day-col {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.day-head {
+  padding: 8px 10px 6px;
+  border-bottom: 1px solid var(--border);
+}
+.day-name { font-size: 12px; font-weight: 600; color: var(--text); }
+.day-theme { font-size: 10px; color: var(--text3); margin-top: 1px; }
+.day-body { padding: 6px; display: flex; flex-direction: column; gap: 4px; }
+
+.block {
+  border-radius: 6px;
+  padding: 6px 8px;
+  cursor: default;
+  transition: opacity .15s;
+}
+.block:hover { opacity: .85; }
+.block-time { font-family: 'DM Mono', monospace; font-size: 9px; font-weight: 500; margin-bottom: 2px; }
+.block-name { font-size: 11px; font-weight: 600; line-height: 1.3; }
+.block-sub { font-size: 10px; margin-top: 2px; line-height: 1.3; opacity: .8; }
+
+/* block types */
+.b-fix { background: #1F1E1C; border: 1px solid #2E2D2A; }
+.b-fix .block-time { color: #5C5A55; }
+.b-fix .block-name { color: #8A8880; }
+
+.b-kpi { background: var(--blue-bg); border: 1px solid var(--blue); }
+.b-kpi .block-time { color: var(--blue-text); }
+.b-kpi .block-name { color: var(--blue-text); }
+.b-kpi .block-sub { color: #5A8AB8; }
+
+.b-pod { background: var(--green-bg); border: 1px solid var(--green); }
+.b-pod .block-time { color: var(--green-text); }
+.b-pod .block-name { color: var(--green-text); }
+.b-pod .block-sub { color: #4A8A68; }
+
+.b-dev { background: var(--purple-bg); border: 1px solid var(--purple); }
+.b-dev .block-time { color: var(--purple-text); }
+.b-dev .block-name { color: var(--purple-text); }
+.b-dev .block-sub { color: #7A6AA0; }
+
+.b-pipe { background: var(--orange-bg); border: 1px solid var(--orange); }
+.b-pipe .block-time { color: var(--orange-text); }
+.b-pipe .block-name { color: var(--orange-text); }
+.b-pipe .block-sub { color: #8A6A4A; }
+
+.b-neo { background: var(--yellow-bg); border: 1px solid var(--yellow); }
+.b-neo .block-time { color: var(--yellow-text); }
+.b-neo .block-name { color: var(--yellow-text); }
+.b-neo .block-sub { color: #8A7A30; }
+
+.b-strat { background: #1A1529; border: 1px solid #3D3260; }
+.b-strat .block-time { color: #9D8FD4; }
+.b-strat .block-name { color: #C4B8F0; }
+.b-strat .block-sub { color: #6D6290; }
+
+.b-inb { background: #29081A; border: 1px solid #6B1A3A; }
+.b-inb .block-time { color: #E08AB0; }
+.b-inb .block-name { color: #F0B0CC; }
+.b-inb .block-sub { color: #9A5070; }
+
+.b-field { background: #1F1508; border: 1px solid #5C3A10; }
+.b-field .block-time { color: #D4924A; }
+.b-field .block-name { color: #EAB870; }
+.b-field .block-sub { color: #8A6030; }
+
+.b-rev { background: #150B29; border: 1px solid #4A2880; }
+.b-rev .block-time { color: #B090E8; }
+.b-rev .block-name { color: #D4B8F8; }
+.b-rev .block-sub { color: #7A58A8; }
+
+.b-free { background: var(--surface2); border: 1px solid var(--border2); }
+.b-free .block-time { color: var(--text3); }
+.b-free .block-name { color: var(--text2); }
+.b-free .block-sub { color: var(--text3); }
+
+.b-lunch { background: #1A1A14; border: 1px solid #2E2E24; }
+.b-lunch .block-time { color: #6A6A50; }
+.b-lunch .block-name { color: #888870; }
+
+/* LEGEND */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 8px 0 28px;
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--text2);
+}
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* RITUAL CARDS */
+.ritual-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.ritual-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.ritual-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+}
+.ritual-dot { width: 7px; height: 7px; border-radius: 2px; flex-shrink: 0; }
+.ritual-title { font-size: 13px; font-weight: 600; color: var(--text); }
+.ritual-freq { font-size: 10px; color: var(--text3); margin-left: auto; font-family: 'DM Mono', monospace; }
+.ritual-body { padding: 8px 14px; }
+.ritual-item {
+  display: flex;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text2);
+  padding: 4px 0;
+  border-bottom: 1px solid var(--border);
+  line-height: 1.5;
+}
+.ritual-item:last-child { border-bottom: none; }
+.ritual-arrow { color: var(--text3); flex-shrink: 0; font-size: 10px; margin-top: 2px; }
+.ritual-item strong { color: var(--text); font-weight: 600; }
+
+/* THEORY SECTION */
+.theory-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 24px;
+}
+.theory-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+}
+.theory-num {
+  font-family: 'DM Serif Display', serif;
+  font-size: 32px;
+  color: var(--border2);
+  margin-bottom: 8px;
+}
+.theory-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+.theory-text {
+  font-size: 12px;
+  color: var(--text2);
+  line-height: 1.6;
+}
+.theory-source {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--accent2);
+  margin-top: 10px;
+}
+
+/* PILLAR CARDS */
+.pillar-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 24px;
+}
+.pillar-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+}
+.pillar-num {
+  font-family: 'DM Serif Display', serif;
+  font-size: 42px;
+  margin-bottom: 6px;
+}
+.pillar-title { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 8px; }
+.pillar-desc { font-size: 12px; color: var(--text2); line-height: 1.6; }
+
+/* CADENCE LEVELS */
+.cadence-row {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 10px;
+  margin-bottom: 24px;
+}
+.cadence-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+  position: relative;
+  overflow: hidden;
+}
+.cadence-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+}
+.cadence-card.weekly::before { background: var(--green-light); }
+.cadence-card.monthly::before { background: var(--blue-light); }
+.cadence-card.quarterly::before { background: var(--purple-light); }
+.cadence-badge {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.weekly .cadence-badge { color: var(--green-text); }
+.monthly .cadence-badge { color: var(--blue-text); }
+.quarterly .cadence-badge { color: var(--purple-text); }
+.cadence-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 10px; }
+.cadence-items { display: flex; flex-direction: column; gap: 5px; }
+.cadence-item { font-size: 12px; color: var(--text2); display: flex; gap: 6px; }
+.cadence-item span { color: var(--text3); }
+
+/* NOTE */
+.callout {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent2);
+  border-radius: 0 8px 8px 0;
+  padding: 12px 16px;
+  margin: 16px 0;
+  font-size: 12px;
+  color: var(--text2);
+  line-height: 1.6;
+}
+.callout strong { color: var(--text); }
+
+/* SUMMARY STRIP */
+.summary-strip {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 16px;
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.sum-item { display: flex; flex-direction: column; gap: 2px; }
+.sum-label { font-size: 10px; color: var(--text3); font-family: 'DM Mono', monospace; text-transform: uppercase; }
+.sum-val { font-size: 13px; font-weight: 600; color: var(--text); }
+
+/* FOOTER */
+footer {
+  padding: 40px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text3);
+  font-family: 'DM Mono', monospace;
+}
+
+@media (max-width: 900px) {
+  nav { padding: 0 16px; }
+  .hero, .section { padding: 40px 16px; }
+  .week-grid { grid-template-columns: repeat(3,1fr); }
+  .ritual-grid, .theory-grid, .pillar-grid, .cadence-row { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Agenda Comercial</div>
+  <div class="nav-links">
+    <a class="nav-link active" href="#intro">Introdução</a>
+    <a class="nav-link" href="#teoria">Base Teórica</a>
+    <a class="nav-link" href="#basico">O Básico</a>
+    <a class="nav-link" href="#coord">Coordenador</a>
+    <a class="nav-link" href="#bdr">BDR</a>
+    <a class="nav-link" href="#closer">Closer</a>
+    <a class="nav-link" href="#cadencias">Cadências</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="intro">
+  <div class="hero-label">Appmax · Operação Comercial · Maio 2025</div>
+  <h1>Agenda de <em>Gestão</em><br>Comercial</h1>
+  <p class="hero-sub">Estrutura de rituais de gestão para Coordenação, supervisores BDR e Closer — construída para garantir execução consistente, desenvolvimento do time e visibilidade de resultado.</p>
+  <div class="hero-meta">
+    <div class="meta-item"><div class="meta-label">Coordenador</div><div class="meta-val">Renan</div></div>
+    <div class="meta-item"><div class="meta-label">Supervisores BDR</div><div class="meta-val">Matheus + Nath</div></div>
+    <div class="meta-item"><div class="meta-label">Supervisor Closer</div><div class="meta-val">Bernardo</div></div>
+    <div class="meta-item"><div class="meta-label">Time BDR</div><div class="meta-val">7 + 2 NeoPlayers (cada)</div></div>
+    <div class="meta-item"><div class="meta-label">Time Closer</div><div class="meta-val">7 Closers</div></div>
+    <div class="meta-item"><div class="meta-label">Vigência</div><div class="meta-val">A partir de maio/2025</div></div>
+  </div>
+</div>
+
+<!-- TEORIA -->
+<div class="section" id="teoria">
+  <div class="section-header">
+    <div class="section-tag">Fundamentação</div>
+    <div class="section-title">Base Teórica</div>
+    <p class="section-desc">Esta agenda foi construída a partir de referências consolidadas em gestão comercial. As escolhas de rituais, cadências e distribuição de tempo têm embasamento direto nas obras e metodologias abaixo.</p>
+  </div>
+
+  <div class="theory-grid">
+    <div class="theory-card">
+      <div class="theory-num">01</div>
+      <div class="theory-title">Sales Acceleration Formula</div>
+      <div class="theory-text">Mark Roberge (HubSpot) define que coaching eficaz exige identificar a skill única que, se melhorada, mais move o resultado de um vendedor — e trabalhar exclusivamente essa habilidade. Coaching genérico não move agulha. O 1:1 de desenvolvimento nesta agenda é baseado nesse princípio: 1 skill de foco por pessoa, acompanhada mês a mês nas métricas de funil.</div>
+      <div class="theory-source">→ Roberge, M. "The Sales Acceleration Formula"</div>
+    </div>
+    <div class="theory-card">
+      <div class="theory-num">02</div>
+      <div class="theory-title">Receita Previsível</div>
+      <div class="theory-text">Aaron Ross define que SDRs (BDRs) e Closers devem ter foco exclusivo em suas funções — e que a passagem de bastão entre os dois times precisa de entrosamento e comunicação constante. A revisão mensal de passagem de bastão nesta agenda nasce diretamente desse princípio: é onde a receita vaza sem aparecer nos relatórios semanais.</div>
+      <div class="theory-source">→ Ross, A. "Receita Previsível"</div>
+    </div>
+    <div class="theory-card">
+      <div class="theory-num">03</div>
+      <div class="theory-title">Winning by Design</div>
+      <div class="theory-text">Jacco van der Kooij e a WbD definem que a cadência do gestor deve operar em três níveis — semanal, mensal e trimestral. A estrutura de MBR e QBR desta agenda, bem como a lógica de pipeline review focada em resolução de problema — não em reporte — são derivados diretos dessa metodologia.</div>
+      <div class="theory-source">→ WbD "Managing for Impact" + "Revenue Architecture"</div>
+    </div>
+    <div class="theory-card">
+      <div class="theory-num">04</div>
+      <div class="theory-title">Force Management — MOR</div>
+      <div class="theory-text">O Management Operating Rhythm (MOR) da Force Management define que líderes devem primeiro construir sua própria cadência antes de exigir cadência dos times. O bloco estratégico semanal desta agenda — que não cede para incêndio — é derivado diretamente do MOR: é onde a coordenação acontece de fato, não onde se apaga incêndio.</div>
+      <div class="theory-source">→ Force Management "Command of the Message"</div>
+    </div>
+    <div class="theory-card">
+      <div class="theory-num">05</div>
+      <div class="theory-title">Gartner CSO Insights 2024</div>
+      <div class="theory-text">A pesquisa do Gartner aponta que gestores de linha de frente são a conexão crítica entre estratégia e execução — e que organizações de topo se distinguem por design orientado por ação (dados), simplificação radical de papéis e adaptabilidade. A ronda semanal desta agenda — 3 perguntas fixas, não reunião — é derivada dessa pesquisa.</div>
+      <div class="theory-source">→ Gartner "Sales Manager Effectiveness 2024"</div>
+    </div>
+    <div class="theory-card">
+      <div class="theory-num">06</div>
+      <div class="theory-title">Máquina de Vendas — SalesClub</div>
+      <div class="theory-text">Thiago Bezerra define que previsibilidade não vem do volume, mas da consistência das taxas de conversão entre as etapas. O Pipe Review desta agenda não é "o que tem no funil" — é por que está travado e o que move. As métricas de qualidade (connect rate, conversão, show rate) no lugar do volume de discagem também derivam desta metodologia.</div>
+      <div class="theory-source">→ Bezerra, T. "Máquina de Vendas" — SalesClub</div>
+    </div>
+  </div>
+</div>
+
+<!-- O BÁSICO -->
+<div class="section" id="basico">
+  <div class="section-header">
+    <div class="section-tag">Fundação</div>
+    <div class="section-title">O Básico de Gestão</div>
+    <p class="section-desc">Todo ritual desta agenda — ronda, 1:1, field review — gira em torno de três pilares. São o critério de avaliação em campo: se os três estão ok, o supervisor segue. Se algum falha, é onde o coaching entra.</p>
+  </div>
+
+  <div class="pillar-grid">
+    <div class="pillar-card">
+      <div class="pillar-num" style="color:#2979B0;">1</div>
+      <div class="pillar-title">Acompanhamento de funil em todas as quebras</div>
+      <div class="pillar-desc">O supervisor tem visibilidade por etapa, por rep, por motivo de perda? Está corrigindo em tempo real? O funil não é um relatório — é um instrumento de gestão ativa. Se o supervisor não sabe onde cada rep está travado, não há gestão.</div>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-num" style="color:#40916C;">2</div>
+      <div class="pillar-title">Treinamento acontecendo com qualidade</div>
+      <div class="pillar-desc">O treinamento diário está sendo executado com qualidade — ou só por obrigação? O supervisor está presente, corrigindo, dando feedback em tempo real? Treinamento sem supervisão ativa é apenas tempo desperdiçado.</div>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-num" style="color:#6B4EAE;">3</div>
+      <div class="pillar-title">1:1 bem aplicado com os reps</div>
+      <div class="pillar-desc">Os supervisores estão fazendo 1:1 com seus BDRs e Closers? Com pauta estruturada — ou só de conversa? Está gerando ação? O 1:1 sem pauta é uma reunião social. O 1:1 com pauta é ferramenta de desenvolvimento.</div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>Ronda semanal (sexta 9h30):</strong> passagem com critério — não reunião. Três perguntas por supervisor: funil acompanhado em todas as quebras? treinamento acontecendo com qualidade? 1:1 dos reps tem pauta? Onde algum dos três falha, o coaching entra ali mesmo.
+  </div>
+</div>
+
+<!-- COORDENADOR -->
+<div class="section" id="coord">
+  <div class="section-header">
+    <div class="section-tag">Agenda 01</div>
+    <div class="section-title">Coordenador — Renan</div>
+    <p class="section-desc">8h–18h, presencial, segunda a sexta. A agenda opera nos três níveis de cadência: execução semanal, correção mensal e revisão trimestral. Reuniões fixas marcadas com ★ não se movem.</p>
+  </div>
+
+  <div class="week-grid">
+    <!-- SEGUNDA -->
+    <div class="day-col">
+      <div class="day-head"><div class="day-name">Segunda</div><div class="day-theme">Visão + planejamento</div></div>
+      <div class="day-body">
+        <div class="block b-kpi"><div class="block-time">8h–8h10</div><div class="block-name">Leitura KPIs</div><div class="block-sub">Semana anterior consolidada</div></div>
+        <div class="block b-fix"><div class="block-time">8h10–8h40 ★</div><div class="block-name">Treinamento técnico</div></div>
+        <div class="block b-strat"><div class="block-time">8h40–9h30</div><div class="block-name">Planejamento semanal</div><div class="block-sub">Prioridades + 1 foco da semana</div></div>
+        <div class="block b-free"><div class="block-time">9h30–11h</div><div class="block-name">Livre / Gestão 360</div><div class="block-sub">Demandas, e-mails, pendências</div></div>
+        <div class="block b-fix"><div class="block-time">11h15–12h ★</div><div class="block-name">Daily de resultados</div></div>
+        <div class="block b-lunch"><div class="block-time">12h–13h</div><div class="block-name">Almoço</div></div>
+        <div class="block b-pipe"><div class="block-time">14h–15h</div><div class="block-name">Pipeline Review</div><div class="block-sub">Travados, conversão, velocidade</div></div>
+        <div class="block b-field"><div class="block-time">15h–17h</div><div class="block-name">Field + call review</div><div class="block-sub">Scorecard: dor / objeção / próx. passo</div></div>
+        <div class="block b-rev"><div class="block-time">17h–18h</div><div class="block-name">Revisão do dia</div><div class="block-sub">Notas, pendências, prep amanhã</div></div>
+      </div>
+    </div>
+    <!-- TERÇA -->
+    <div class="day-col">
+      <div class="day-head"><div class="day-name">Terça</div><div class="day-theme">Matheus + Inbound</div></div>
+      <div class="day-body">
+        <div class="block b-kpi"><div class="block-time">8h–8h10</div><div class="block-name">Checagem diária</div><div class="block-sub">Resultado do dia anterior</div></div>
+        <div class="block b-fix"><div class="block-time">8h10–8h40 ★</div><div class="block-name">Treinamento roleplay</div></div>
+        <div class="block b-pod"><div class="block-time">8h40–10h</div><div class="block-name">1:1 Matheus</div><div class="block-sub">Performance / comportamento / desenvolvimento</div></div>
+        <div class="block b-inb"><div class="block-time">10h–11h</div><div class="block-name">Visão Inbound</div><div class="block-sub">Coord. + Mari</div></div>
+        <div class="block b-free"><div class="block-time">11h–12h</div><div class="block-name">Livre / Gestão 360</div></div>
+        <div class="block b-lunch"><div class="block-time">12h–13h</div><div class="block-name">Almoço</div></div>
+        <div class="block b-fix"><div class="block-time">14h–15h ★</div><div class="block-name">Pré-Weekly</div></div>
+        <div class="block b-fix"><div class="block-time">15h–15h40 ★</div><div class="block-name">Touchpoint Contratações</div><div class="block-sub">Outbound</div></div>
+        <div class="block b-field"><div class="block-time">15h40–17h</div><div class="block-name">Field + call review</div><div class="block-sub">Escuta ativa no chão</div></div>
+        <div class="block b-rev"><div class="block-time">17h–18h</div><div class="block-name">Revisão do dia</div></div>
+      </div>
+    </div>
+    <!-- QUARTA -->
+    <div class="day-col">
+      <div class="day-head"><div class="day-name">Quarta</div><div class="day-theme">Nath + Estratégia</div></div>
+      <div class="day-body">
+        <div class="block b-kpi"><div class="block-time">8h–8h10</div><div class="block-name">Checagem diária</div><div class="block-sub">Midweek — ritmo da semana</div></div>
+        <div class="block b-fix"><div class="block-time">8h10–8h40 ★</div><div class="block-name">Treinamento roleplay</div></div>
+        <div class="block b-pod"><div class="block-time">8h40–10h</div><div class="block-name">1:1 Nath</div><div class="block-sub">Performance / comportamento / desenvolvimento</div></div>
+        <div class="block b-strat"><div class="block-time">10h–11h</div><div class="block-name">Bloco estratégico</div><div class="block-sub">Playbooks, processos, MOR</div></div>
+        <div class="block b-fix"><div class="block-time">11h15–12h ★</div><div class="block-name">Daily de resultados</div></div>
+        <div class="block b-lunch"><div class="block-time">12h–13h</div><div class="block-name">Almoço</div></div>
+        <div class="block b-pipe"><div class="block-time">14h–15h</div><div class="block-name">Pipeline Review</div><div class="block-sub">Travados, conversão, velocidade</div></div>
+        <div class="block b-field"><div class="block-time">15h–15h30</div><div class="block-name">Field + call review</div><div class="block-sub">Verifica 3 pilares no chão</div></div>
+        <div class="block b-fix"><div class="block-time">15h30–16h30 ★</div><div class="block-name">Semanal Comercial</div></div>
+        <div class="block b-strat"><div class="block-time">16h30–17h</div><div class="block-name">Reflexão + ajuste</div><div class="block-sub">Notas pós-comercial</div></div>
+        <div class="block b-rev"><div class="block-time">17h–18h</div><div class="block-name">Revisão do dia</div></div>
+      </div>
+    </div>
+    <!-- QUINTA -->
+    <div class="day-col">
+      <div class="day-head"><div class="day-name">Quinta</div><div class="day-theme">Bernardo + Field</div></div>
+      <div class="day-body">
+        <div class="block b-kpi"><div class="block-time">8h–8h10</div><div class="block-name">Checagem diária</div><div class="block-sub">Ritmo pré-fechamento</div></div>
+        <div class="block b-fix"><div class="block-time">8h10–8h40 ★</div><div class="block-name">Treinamento roleplay</div></div>
+        <div class="block b-pod"><div class="block-time">8h40–10h</div><div class="block-name">1:1 Bernardo</div><div class="block-sub">Performance / comportamento / desenvolvimento</div></div>
+        <div class="block b-free"><div class="block-time">10h–11h</div><div class="block-name">Livre / Gestão 360</div></div>
+        <div class="block b-free"><div class="block-time">11h–12h</div><div class="block-name">Livre / Gestão 360</div></div>
+        <div class="block b-lunch"><div class="block-time">12h–13h</div><div class="block-name">Almoço</div></div>
+        <div class="block b-field"><div class="block-time">14h–16h</div><div class="block-name">Field + call review</div><div class="block-sub">Foco em venda / funil quente</div></div>
+        <div class="block b-free"><div class="block-time">16h–17h</div><div class="block-name">Livre / Gestão 360</div></div>
+        <div class="block b-rev"><div class="block-time">17h–18h</div><div class="block-name">Revisão do dia</div></div>
+      </div>
+    </div>
+    <!-- SEXTA -->
+    <div class="day-col">
+      <div class="day-head"><div class="day-name">Sexta</div><div class="day-theme">Fechamento + Ronda</div></div>
+      <div class="day-body">
+        <div class="block b-kpi"><div class="block-time">8h–8h10</div><div class="block-name">Checagem diária</div><div class="block-sub">Prévia do fechamento</div></div>
+        <div class="block b-fix"><div class="block-time">8h10–8h40 ★</div><div class="block-name">Treinamento técnico</div></div>
+        <div class="block b-strat"><div class="block-time">8h40–9h30</div><div class="block-name">Review semanal</div><div class="block-sub">Resultado vs meta + causa raiz</div></div>
+        <div class="block b-pod"><div class="block-time">9h30–11h</div><div class="block-name">Ronda supervisores</div><div class="block-sub">~30 min cada: funil / trein. / 1:1</div></div>
+        <div class="block b-fix"><div class="block-time">11h15–12h ★</div><div class="block-name">Daily de resultados</div></div>
+        <div class="block b-lunch"><div class="block-time">12h–13h</div><div class="block-name">Almoço</div></div>
+        <div class="block b-strat"><div class="block-time">14h–16h</div><div class="block-name">Bloco visão</div><div class="block-sub">Pré-planejamento sem. seguinte</div></div>
+        <div class="block b-free"><div class="block-time">16h–17h</div><div class="block-name">Livre / Gestão 360</div></div>
+        <div class="block b-rev"><div class="block-time">17h–18h</div><div class="block-name">Revisão do dia</div><div class="block-sub">Encerramento semanal</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:#2A2A28;border:1px solid #3A3A38"></div>Fixo ★</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#6B4EAE"></div>Estratégia</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#40916C"></div>Supervisores</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#2979B0"></div>KPIs</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#B05C2A"></div>Pipeline Review</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#D4924A"></div>Field + call review</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#E08AB0"></div>Inbound</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#B090E8"></div>Revisão do dia</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#444442"></div>Livre / Gestão 360</div>
+  </div>
+
+  <div class="ritual-grid">
+    <div class="ritual-card">
+      <div class="ritual-head"><div class="ritual-dot" style="background:#40916C"></div><span class="ritual-title">1:1 supervisores</span><span class="ritual-freq">Toda semana</span></div>
+      <div class="ritual-body">
+        <div class="ritual-item"><span class="ritual-arrow">→</span>Matheus ter 8h40 · Nath qua 8h40 · Bernardo qui 8h40</div>
+        <div class="ritual-item"><span class="ritual-arrow">→</span><strong>Pauta fixa:</strong> funil em dia? treinamento acontecendo? 1:1 dos reps tem pauta?</div>
+        <div class="ritual-item"><span class="ritual-arrow">→</span>Cobre três eixos: performance individual, comportamentos observados e desenvolvimento</div>
+        <div class="ritual-item"><span class="ritual-arrow">→</span>1 skill de foco por supervisor — não coachear várias coisas ao mesmo tempo</div>
+      </div>
+    </div>
+    <div class="ritual-card">
+      <div class="ritual-head"><div class="ritual-dot" style="background:#B05C2A"></div><span class="ritual-title">Pipeline Review</span><span class="ritual-freq">Seg e qua 14h</span></div>
+      <div class="ritual-body">
+        <div class="ritual-item"><span class="ritual-arrow">→</span>Não é "o que tem no funil" — é por que está travado e o que move</div>
+        <div class="ritual-item"><span class="ritual-arrow">→</span>Foco em conversão por etapa, velocidade dos deals, gargalos recorrentes</div>
+        <div class="ritual-item"><span class="ritual-arrow">→</span>Identifica quem superestima e quem subestima o pipeline</div>
+        <div class="ritual-item"><span class="ritual-arrow">→</span>Resultado: ação corretiva clara — não relatório</div>
+      </div>
+    </div>
+    <div class="ritual-card">
+      <div class="ritual-head"><div class="ritual-dot" style="background:#D4924A"></div><span class="ritual-title">Field + call review</span><span class="ritual-freq">Diário</span></div>
+      <div class="ritual-body">
+        <div class="ritual-item"><span class="ritual-arrow">→</span>Mínimo 1h/dia no chão — todos os dias têm pelo menos um bloco</div>
+        <div class="ritual-item"><span class="ritual-arrow">→</span><strong>Scorecard:</strong> abertura / identificação de dor / objeção / próximo passo</div>
+        <div class="ritual-item"><span class="ritual-arrow">→</span>Verificar se supervisor está presente, corrigindo, acompanhando funil com rep</div>
+        <div class="ritual-item"><span class="ritual-arrow">→</span>Padrões identificados viram pauta da ronda de sexta</div>
+      </div>
+    </div>
+    <div class="ritual-card">
+      <div class="ritual-head"><div class="ritual-dot" style="background:#6B4EAE"></div><span class="ritual-title">Bloco estratégico</span><span class="ritual-freq">3x/sem — sagrado</span></div>
+      <div class="ritual-body">
+        <div class="ritual-item"><span class="ritual-arrow">→</span>Segunda 8h40: prioridades e foco da semana</div>
+        <div class="ritual-item"><span class="ritual-arrow">→</span>Quarta 10h: playbooks, processos, melhorias estruturais</div>
+        <div class="ritual-item"><span class="ritual-arrow">→</span>Sexta 14h: pré-planejamento semana seguinte + aprendizados</div>
+        <div class="ritual-item"><span class="ritual-arrow">→</span><strong>Não cede para incêndio</strong> — é onde a coordenação acontece de fato</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BDR -->
+<div class="section" id="bdr">
+  <div class="section-header">
+    <div class="section-tag">Agenda 02</div>
+    <div class="section-title">Supervisores BDR — Matheus e Nath</div>
+    <p class="section-desc">8h–17h, presencial. Mesma estrutura para os dois supervisores. Time de 7 BDRs ativos + 2 NeoPlayers cada. A lógica central: Pipe Review distribuído ao longo da semana — nunca dois seguidos sem outro tipo de atividade no meio.</p>
+  </div>
+
+  <div class="summary-strip">
+    <div class="sum-item"><div class="sum-label">Time ativo</div><div class="sum-val">7 BDRs</div></div>
+    <div class="sum-item"><div class="sum-label">NeoPlayers</div><div class="sum-val">2 novatos</div></div>
+    <div class="sum-item"><div class="sum-label">Pipe Review/semana</div><div class="sum-val">7 sessões × 30 min</div></div>
+    <div class="sum-item"><div class="sum-label">NeoPlayer</div><div class="sum-val">1 coletiva × 45 min</div></div>
+    <div class="sum-item"><div class="sum-label">1:1 desenvolvimento</div><div class="sum-val">1–2x/mês por BDR</div></div>
+  </div>
+
+  <div class="week-grid">
+    <div class="day-col">
+      <div class="day-head"><div class="day-name">Segunda</div><div class="day-theme">Visão + Pipe + Dev.</div></div>
+      <div class="day-body">
+        <div class="block b-fix"><div class="block-time">8h10–8h40 ★</div><div class="block-name">Treinamento técnico</div></div>
+        <div class="block b-pod"><div class="block-time">8h40–9h10</div><div class="block-name">Daily Pod</div><div class="block-sub">Alinhamento + meta da semana</div></div>
+        <div class="block b-kpi"><div class="block-time">9h10–9h30</div><div class="block-name">Leitura de KPIs</div><div class="block-sub">Semana anterior + foco</div></div>
+        <div class="block b-strat"><div class="block-time">9h30–10h</div><div class="block-name">Planejamento semanal</div><div class="block-sub">Meta + prioridades do time</div></div>
+        <div class="block b-fix"><div class="block-time">11h10–12h ★</div><div class="block-name">Daily de resultados</div></div>
+        <div class="block b-lunch"><div class="block-time">12h–13h</div><div class="block-name">Almoço</div></div>
+        <div class="block b-pipe"><div class="block-time">14h–14h30</div><div class="block-name">Pipe Review BDR 1</div></div>
+        <div class="block b-dev"><div class="block-time">14h30–15h30</div><div class="block-name">1:1 BDR (rotativo)</div><div class="block-sub">Performance + desenvolvimento</div></div>
+        <div class="block b-free"><div class="block-time">15h30–17h</div><div class="block-name">Livre / Gestão 360</div><div class="block-sub">Field, CRM, admin</div></div>
+      </div>
+    </div>
+    <div class="day-col">
+      <div class="day-head"><div class="day-name">Terça</div><div class="day-theme">Pipe + NeoPlayer</div></div>
+      <div class="day-body">
+        <div class="block b-fix"><div class="block-time">8h10–8h40 ★</div><div class="block-name">Treinamento roleplay</div></div>
+        <div class="block b-pod"><div class="block-time">8h40–9h10</div><div class="block-name">Daily Pod</div></div>
+        <div class="block b-kpi"><div class="block-time">9h10–9h30</div><div class="block-name">Checagem diária</div></div>
+        <div class="block b-pipe"><div class="block-time">9h30–10h</div><div class="block-name">Pipe Review BDR 2</div></div>
+        <div class="block b-neo"><div class="block-time">10h–10h45</div><div class="block-name">NeoPlayer</div><div class="block-sub">Coletivo — 2 novatos · 45 min</div></div>
+        <div class="block b-dev"><div class="block-time">10h45–11h45</div><div class="block-name">1:1 BDR (rotativo)</div><div class="block-sub">Performance + desenvolvimento</div></div>
+        <div class="block b-lunch"><div class="block-time">12h–13h</div><div class="block-name">Almoço</div></div>
+        <div class="block b-pipe"><div class="block-time">14h–14h30</div><div class="block-name">Pipe Review BDR 3</div></div>
+        <div class="block b-free"><div class="block-time">14h30–17h</div><div class="block-name">Livre / Gestão 360</div><div class="block-sub">Field, escuta ativa</div></div>
+      </div>
+    </div>
+    <div class="day-col">
+      <div class="day-head"><div class="day-name">Quarta</div><div class="day-theme">Pipe + Coord. + Dev.</div></div>
+      <div class="day-body">
+        <div class="block b-fix"><div class="block-time">8h10–8h40 ★</div><div class="block-name">Treinamento roleplay</div></div>
+        <div class="block b-pod"><div class="block-time">8h40–9h10</div><div class="block-name">Daily Pod</div></div>
+        <div class="block b-kpi"><div class="block-time">9h10–9h30</div><div class="block-name">Checagem diária</div></div>
+        <div class="block b-pipe"><div class="block-time">9h30–10h</div><div class="block-name">Pipe Review BDR 4</div></div>
+        <div class="block b-dev"><div class="block-time">10h–11h</div><div class="block-name">1:1 BDR (rotativo)</div><div class="block-sub">Performance + desenvolvimento</div></div>
+        <div class="block b-fix"><div class="block-time">11h10–12h ★</div><div class="block-name">Daily de resultados</div></div>
+        <div class="block b-lunch"><div class="block-time">12h–13h</div><div class="block-name">Almoço</div></div>
+        <div class="block b-strat"><div class="block-time">14h–14h45</div><div class="block-name">1:1 com Coordenação</div><div class="block-sub">Alinhamento estratégico com Renan</div></div>
+        <div class="block b-free"><div class="block-time">14h45–17h</div><div class="block-name">Livre / Gestão 360</div><div class="block-sub">Admin, CRM, pendências</div></div>
+      </div>
+    </div>
+    <div class="day-col">
+      <div class="day-head"><div class="day-name">Quinta</div><div class="day-theme">Pipe + Dev. + Field</div></div>
+      <div class="day-body">
+        <div class="block b-fix"><div class="block-time">8h10–8h40 ★</div><div class="block-name">Treinamento roleplay</div></div>
+        <div class="block b-pod"><div class="block-time">8h40–9h10</div><div class="block-name">Daily Pod</div></div>
+        <div class="block b-kpi"><div class="block-time">9h10–9h30</div><div class="block-name">Checagem diária</div><div class="block-sub">Ritmo pré-fechamento</div></div>
+        <div class="block b-pipe"><div class="block-time">9h30–10h</div><div class="block-name">Pipe Review BDR 5</div></div>
+        <div class="block b-dev"><div class="block-time">10h–11h</div><div class="block-name">1:1 BDR (rotativo)</div><div class="block-sub">Performance + desenvolvimento</div></div>
+        <div class="block b-lunch"><div class="block-time">12h–13h</div><div class="block-name">Almoço</div></div>
+        <div class="block b-pipe"><div class="block-time">14h–14h30</div><div class="block-name">Pipe Review BDR 6</div></div>
+        <div class="block b-free"><div class="block-time">14h30–17h</div><div class="block-name">Livre / Gestão 360</div><div class="block-sub">Field, escuta ativa no chão</div></div>
+      </div>
+    </div>
+    <div class="day-col">
+      <div class="day-head"><div class="day-name">Sexta</div><div class="day-theme">Pipe + Review</div></div>
+      <div class="day-body">
+        <div class="block b-fix"><div class="block-time">8h10–8h40 ★</div><div class="block-name">Treinamento técnico</div></div>
+        <div class="block b-pod"><div class="block-time">8h40–9h10</div><div class="block-name">Daily Pod</div><div class="block-sub">Fechamento da semana</div></div>
+        <div class="block b-kpi"><div class="block-time">9h10–9h30</div><div class="block-name">Checagem diária</div></div>
+        <div class="block b-pipe"><div class="block-time">9h30–10h</div><div class="block-name">Pipe Review BDR 7</div></div>
+        <div class="block b-strat"><div class="block-time">10h–11h</div><div class="block-name">Review semanal</div><div class="block-sub">Meta atingida? causa raiz? aprendizado?</div></div>
+        <div class="block b-fix"><div class="block-time">11h10–12h ★</div><div class="block-name">Daily de resultados</div></div>
+        <div class="block b-lunch"><div class="block-time">12h–13h</div><div class="block-name">Almoço</div></div>
+        <div class="block b-strat"><div class="block-time">14h–15h</div><div class="block-name">Planejamento sem. seguinte</div><div class="block-sub">Meta + prioridades do time BDR</div></div>
+        <div class="block b-free"><div class="block-time">15h–17h</div><div class="block-name">Livre / Gestão 360</div><div class="block-sub">Admin, encerramento</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:#2A2A28;border:1px solid #3A3A38"></div>Fixo ★</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#40916C"></div>Daily Pod</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#6B4EAE"></div>1:1 / estratégia</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#B05C2A"></div>Pipe Review</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#D4A843"></div>NeoPlayer</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#2979B0"></div>KPIs</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#444442"></div>Livre / Gestão 360</div>
+  </div>
+
+  <div class="callout">
+    <strong>Distribuição do Pipe Review BDR:</strong> 1 sessão por manhã (seg–sex = 5) + 1 extra tarde de terça + 1 extra tarde de quinta = 7 sessões semanais. Cada dia alterna Pipe Review com 1:1 de desenvolvimento ou NeoPlayer. Total: 3h30 de Pipe Review por supervisor por semana.
+  </div>
+
+  <div class="ritual-grid" style="margin-top:20px;">
+    <div class="ritual-card">
+      <div class="ritual-head"><div class="ritual-dot" style="background:#B05C2A"></div><span class="ritual-title">Pipe Review BDR</span><span class="ritual-freq">7 × 30 min/semana</span></div>
+      <div class="ritual-body">
+        <div class="ritual-item"><span class="ritual-arrow">→</span>Distribuído: 1 por dia (seg–sex) + extras ter e qui tarde</div>
+        <div class="ritual-item"><span class="ritual-arrow">→</span><strong>Pauta:</strong> oportunidades no funil, travados, next steps, qualidade do SQL</div>
+        <div class="ritual-item"><span class="ritual-arrow">→</span>Foco: connect rate, conversão para reunião, show rate — não volume</div>
+        <div class="ritual-item"><span class="ritual-arrow">→</span>Não é cobrança — é destravamento e direcionamento</div>
+      </div>
+    </div>
+    <div class="ritual-card">
+      <div class="ritual-head"><div class="ritual-dot" style="background:#D4A843"></div><span class="ritual-title">NeoPlayer BDR</span><span class="ritual-freq">1 coletiva × 45 min/semana</span></div>
+      <div class="ritual-body">
+        <div class="ritual-item"><span class="ritual-arrow">→</span>Terça 10h — 2 novatos juntos, 45 min</div>
+        <div class="ritual-item"><span class="ritual-arrow">→</span><strong>Pauta:</strong> maior blocker da semana, o que precisa de mais confiança</div>
+        <div class="ritual-item"><span class="ritual-arrow">→</span>Formato coletivo: novatos aprendem um com o blocker do outro</div>
+        <div class="ritual-item"><span class="ritual-arrow">→</span>Supervisor facilita — não resolve por eles, provoca reflexão</div>
+      </div>
+    </div>
+    <div class="ritual-card">
+      <div class="ritual-head"><div class="ritual-dot" style="background:#40916C"></div><span class="ritual-title">Daily Pod BDR</span><span class="ritual-freq">Todo dia</span></div>
+      <div class="ritual-body">
+        <div class="ritual-item"><span class="ritual-arrow">→</span>30 min — seg a sex — logo após o treinamento</div>
+        <div class="ritual-item"><span class="ritual-arrow">→</span><strong>Pauta:</strong> resultado do dia anterior, foco do dia, gargalo de CRM</div>
+        <div class="ritual-item"><span class="ritual-arrow">→</span>Não é reunião longa — é arranque do dia com dado</div>
+        <div class="ritual-item"><span class="ritual-arrow">→</span>Garante ritmo e alinhamento operacional do pod inteiro</div>
+      </div>
+    </div>
+    <div class="ritual-card">
+      <div class="ritual-head"><div class="ritual-dot" style="background:#6B4EAE"></div><span class="ritual-title">1:1 BDRs (desenvolvimento)</span><span class="ritual-freq">1–2x/mês · rotativo</span></div>
+      <div class="ritual-body">
+        <div class="ritual-item"><span class="ritual-arrow">→</span>Distribuído ao longo da semana — 1 por dia em rodízio</div>
+        <div class="ritual-item"><span class="ritual-arrow">→</span><strong>Pauta:</strong> performance, comportamentos, desenvolvimento de carreira</div>
+        <div class="ritual-item"><span class="ritual-arrow">→</span>1 skill de foco por BDR — não coachear várias coisas ao mesmo tempo</div>
+        <div class="ritual-item"><span class="ritual-arrow">→</span>Separado do Pipe Review — desenvolvimento ≠ acompanhamento de funil</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CLOSER -->
+<div class="section" id="closer">
+  <div class="section-header">
+    <div class="section-tag">Agenda 03</div>
+    <div class="section-title">Supervisor Closer — Bernardo</div>
+    <p class="section-desc">8h–17h, presencial. Time de 7 Closers. A diferença central em relação ao BDR: o Daily Pod do Closer foca em deals específicos — não em volume de atividade. O Pipe Review foca em objeções travadas, não em cadência.</p>
+  </div>
+
+  <div class="summary-strip">
+    <div class="sum-item"><div class="sum-label">Time ativo</div><div class="sum-val">7 Closers</div></div>
+    <div class="sum-item"><div class="sum-label">Pipe Review/semana</div><div class="sum-val">7 sessões × 30 min</div></div>
+    <div class="sum-item"><div class="sum-label">1:1 desenvolvimento</div><div class="sum-val">1–2x/mês por Closer</div></div>
+    <div class="sum-item"><div class="sum-label">Métrica mestra</div><div class="sum-val">Conversão SQL → Fechamento</div></div>
+  </div>
+
+  <div class="week-grid">
+    <div class="day-col">
+      <div class="day-head"><div class="day-name">Segunda</div><div class="day-theme">Visão + Pipe + Dev.</div></div>
+      <div class="day-body">
+        <div class="block b-fix"><div class="block-time">8h10–8h40 ★</div><div class="block-name">Treinamento técnico</div></div>
+        <div class="block b-pod"><div class="block-time">8h40–9h10</div><div class="block-name">Daily Pod</div><div class="block-sub">Alinhamento + deals da semana</div></div>
+        <div class="block b-kpi"><div class="block-time">9h10–9h30</div><div class="block-name">Leitura de KPIs</div><div class="block-sub">Semana anterior consolidada</div></div>
+        <div class="block b-strat"><div class="block-time">9h30–10h</div><div class="block-name">Planejamento semanal</div><div class="block-sub">Prioridades de fechamento</div></div>
+        <div class="block b-fix"><div class="block-time">11h10–12h ★</div><div class="block-name">Daily de resultados</div></div>
+        <div class="block b-lunch"><div class="block-time">12h–13h</div><div class="block-name">Almoço</div></div>
+        <div class="block b-pipe"><div class="block-time">14h–14h30</div><div class="block-name">Pipe Review Closer 1</div></div>
+        <div class="block b-dev"><div class="block-time">14h30–15h30</div><div class="block-name">1:1 Closer (rotativo)</div><div class="block-sub">Performance + desenvolvimento</div></div>
+        <div class="block b-free"><div class="block-time">15h30–17h</div><div class="block-name">Livre / Gestão 360</div><div class="block-sub">Deal prep, follow-ups</div></div>
+      </div>
+    </div>
+    <div class="day-col">
+      <div class="day-head"><div class="day-name">Terça</div><div class="day-theme">Pipe + Dev. + Field</div></div>
+      <div class="day-body">
+        <div class="block b-fix"><div class="block-time">8h10–8h40 ★</div><div class="block-name">Treinamento roleplay</div></div>
+        <div class="block b-pod"><div class="block-time">8h40–9h10</div><div class="block-name">Daily Pod</div></div>
+        <div class="block b-kpi"><div class="block-time">9h10–9h30</div><div class="block-name">Checagem diária</div></div>
+        <div class="block b-pipe"><div class="block-time">9h30–10h</div><div class="block-name">Pipe Review Closer 2</div></div>
+        <div class="block b-dev"><div class="block-time">10h–11h</div><div class="block-name">1:1 Closer (rotativo)</div><div class="block-sub">Performance + desenvolvimento</div></div>
+        <div class="block b-lunch"><div class="block-time">12h–13h</div><div class="block-name">Almoço</div></div>
+        <div class="block b-pipe"><div class="block-time">14h–14h30</div><div class="block-name">Pipe Review Closer 3</div></div>
+        <div class="block b-free"><div class="block-time">14h30–17h</div><div class="block-name">Livre / Gestão 360</div><div class="block-sub">Field, escuta de calls</div></div>
+      </div>
+    </div>
+    <div class="day-col">
+      <div class="day-head"><div class="day-name">Quarta</div><div class="day-theme">Pipe + Coord. + Dev.</div></div>
+      <div class="day-body">
+        <div class="block b-fix"><div class="block-time">8h10–8h40 ★</div><div class="block-name">Treinamento roleplay</div></div>
+        <div class="block b-pod"><div class="block-time">8h40–9h10</div><div class="block-name">Daily Pod</div></div>
+        <div class="block b-kpi"><div class="block-time">9h10–9h30</div><div class="block-name">Checagem diária</div></div>
+        <div class="block b-pipe"><div class="block-time">9h30–10h</div><div class="block-name">Pipe Review Closer 4</div></div>
+        <div class="block b-dev"><div class="block-time">10h–11h</div><div class="block-name">1:1 Closer (rotativo)</div><div class="block-sub">Performance + desenvolvimento</div></div>
+        <div class="block b-fix"><div class="block-time">11h10–12h ★</div><div class="block-name">Daily de resultados</div></div>
+        <div class="block b-lunch"><div class="block-time">12h–13h</div><div class="block-name">Almoço</div></div>
+        <div class="block b-strat"><div class="block-time">14h–14h45</div><div class="block-name">1:1 com Coordenação</div><div class="block-sub">Alinhamento estratégico com Renan</div></div>
+        <div class="block b-free"><div class="block-time">14h45–17h</div><div class="block-name">Livre / Gestão 360</div><div class="block-sub">Prep propostas, CRM</div></div>
+      </div>
+    </div>
+    <div class="day-col">
+      <div class="day-head"><div class="day-name">Quinta</div><div class="day-theme">Pipe + Dev. + Field</div></div>
+      <div class="day-body">
+        <div class="block b-fix"><div class="block-time">8h10–8h40 ★</div><div class="block-name">Treinamento roleplay</div></div>
+        <div class="block b-pod"><div class="block-time">8h40–9h10</div><div class="block-name">Daily Pod</div></div>
+        <div class="block b-kpi"><div class="block-time">9h10–9h30</div><div class="block-name">Checagem diária</div><div class="block-sub">Ritmo pré-fechamento</div></div>
+        <div class="block b-pipe"><div class="block-time">9h30–10h</div><div class="block-name">Pipe Review Closer 5</div></div>
+        <div class="block b-dev"><div class="block-time">10h–11h</div><div class="block-name">1:1 Closer (rotativo)</div><div class="block-sub">Performance + desenvolvimento</div></div>
+        <div class="block b-lunch"><div class="block-time">12h–13h</div><div class="block-name">Almoço</div></div>
+        <div class="block b-pipe"><div class="block-time">14h–14h30</div><div class="block-name">Pipe Review Closer 6</div></div>
+        <div class="block b-free"><div class="block-time">14h30–17h</div><div class="block-name">Livre / Gestão 360</div><div class="block-sub">Deal reviews, follow-ups</div></div>
+      </div>
+    </div>
+    <div class="day-col">
+      <div class="day-head"><div class="day-name">Sexta</div><div class="day-theme">Pipe + Review</div></div>
+      <div class="day-body">
+        <div class="block b-fix"><div class="block-time">8h10–8h40 ★</div><div class="block-name">Treinamento técnico</div></div>
+        <div class="block b-pod"><div class="block-time">8h40–9h10</div><div class="block-name">Daily Pod</div><div class="block-sub">Fechamento da semana</div></div>
+        <div class="block b-kpi"><div class="block-time">9h10–9h30</div><div class="block-name">Checagem diária</div></div>
+        <div class="block b-pipe"><div class="block-time">9h30–10h</div><div class="block-name">Pipe Review Closer 7</div></div>
+        <div class="block b-strat"><div class="block-time">10h–11h</div><div class="block-name">Review semanal</div><div class="block-sub">Fechamentos, perdas, aprendizados</div></div>
+        <div class="block b-fix"><div class="block-time">11h10–12h ★</div><div class="block-name">Daily de resultados</div></div>
+        <div class="block b-lunch"><div class="block-time">12h–13h</div><div class="block-name">Almoço</div></div>
+        <div class="block b-strat"><div class="block-time">14h–15h</div><div class="block-name">Planejamento sem. seguinte</div><div class="block-sub">Pipeline + foco de fechamento</div></div>
+        <div class="block b-free"><div class="block-time">15h–17h</div><div class="block-name">Livre / Gestão 360</div><div class="block-sub">Admin, encerramento</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:#2A2A28;border:1px solid #3A3A38"></div>Fixo ★</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#40916C"></div>Daily Pod</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#6B4EAE"></div>1:1 / estratégia</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#B05C2A"></div>Pipe Review</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#2979B0"></div>KPIs</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#444442"></div>Livre / Gestão 360</div>
+  </div>
+
+  <div class="callout">
+    <strong>BDR vs Closer — a diferença no Daily Pod:</strong> no BDR o foco é volume e cadência — quantas discagens, connects, reuniões agendadas. No Closer o foco é deal específico — qual deal tem reunião hoje, qual objeção apareceu ontem, o que precisa de prep. Mesma estrutura, pauta completamente diferente.
+  </div>
+</div>
+
+<!-- CADÊNCIAS -->
+<div class="section" id="cadencias">
+  <div class="section-header">
+    <div class="section-tag">Visão sistêmica</div>
+    <div class="section-title">Cadências mensais e trimestrais</div>
+    <p class="section-desc">A agenda semanal sustenta a execução. Os rituais mensais e trimestrais garantem correção de rota, desenvolvimento das pessoas e visão do próximo ciclo — sem eles, a operação reage ao invés de antecipar.</p>
+  </div>
+
+  <div class="cadence-row">
+    <div class="cadence-card weekly">
+      <div class="cadence-badge">Semanal — tático</div>
+      <div class="cadence-title">Rituais de execução</div>
+      <div class="cadence-items">
+        <div class="cadence-item"><span>→</span>Weekly geral — qui 11h (coord. + BDR + Closer)</div>
+        <div class="cadence-item"><span>→</span>1:1 supervisores (Renan)</div>
+        <div class="cadence-item"><span>→</span>Ronda dos 3 pilares (sexta)</div>
+        <div class="cadence-item"><span>→</span>Pipeline Review (seg e qua)</div>
+        <div class="cadence-item"><span>→</span>Field + call review (diário)</div>
+        <div class="cadence-item"><span>→</span>Pipe Review BDR/Closer (7/sem)</div>
+        <div class="cadence-item"><span>→</span>NeoPlayer coletivo (terça)</div>
+        <div class="cadence-item"><span>→</span>Daily Pod (todo dia)</div>
+        <div class="cadence-item"><span>→</span>Review semanal (sexta)</div>
+      </div>
+    </div>
+    <div class="cadence-card monthly">
+      <div class="cadence-badge">Mensal — operacional</div>
+      <div class="cadence-title">Rituais de coordenação</div>
+      <div class="cadence-items">
+        <div class="cadence-item"><span>→</span>Monthly de abertura — início de cada mês</div>
+        <div class="cadence-item"><span>→</span>Pipeline Review aprofundado (sem. 2)</div>
+        <div class="cadence-item"><span>→</span>Review passagem de bastão (sem. 3)</div>
+        <div class="cadence-item"><span>→</span>Coaching por competência (quinzenal/sup.)</div>
+        <div class="cadence-item"><span>→</span>Review NeoPlayer 30-60-90</div>
+        <div class="cadence-item"><span>→</span>1:1 desenvolvimento BDR/Closer (1–2x)</div>
+      </div>
+    </div>
+    <div class="cadence-card quarterly">
+      <div class="cadence-badge">Trimestral — estratégico</div>
+      <div class="cadence-title">QBR — Marca de senioridade</div>
+      <div class="cadence-items">
+        <div class="cadence-item"><span>→</span>Resultado: tri consolidado, desvios, causa raiz</div>
+        <div class="cadence-item"><span>→</span>Pessoas: quem cresce, quem precisa de suporte</div>
+        <div class="cadence-item"><span>→</span>Processo: playbook ainda faz sentido?</div>
+        <div class="cadence-item"><span>→</span>Estrutura: operação dimensionada pro próximo tri?</div>
+        <div class="cadence-item"><span>→</span>Estratégia: o que mudar, manter ou dobrar a aposta?</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ritual-grid" style="margin-bottom:16px;">
+    <div class="ritual-card">
+      <div class="ritual-head"><div class="ritual-dot" style="background:#40916C"></div><span class="ritual-title">Weekly Geral</span><span class="ritual-freq">Quinta 11h — toda semana</span></div>
+      <div class="ritual-body">
+        <div class="ritual-item"><span class="ritual-arrow">→</span>Participantes: Renan + Matheus + Nath + Bernardo</div>
+        <div class="ritual-item"><span class="ritual-arrow">→</span><strong>Pauta:</strong> resultado da semana consolidado, gargalos entre pré-venda e venda, alinhamento de foco para a semana seguinte</div>
+        <div class="ritual-item"><span class="ritual-arrow">→</span>Único momento em que os três supervisores estão juntos com a coordenação — decisões que afetam todos os times saem daqui</div>
+        <div class="ritual-item"><span class="ritual-arrow">→</span>Não é espaço de reporte individual — cada supervisor já tem seu 1:1. É espaço de visão integrada da operação</div>
+      </div>
+    </div>
+    <div class="ritual-card">
+      <div class="ritual-head"><div class="ritual-dot" style="background:#2979B0"></div><span class="ritual-title">Monthly de abertura</span><span class="ritual-freq">1x/mês — início do mês</span></div>
+      <div class="ritual-body">
+        <div class="ritual-item"><span class="ritual-arrow">→</span>Participantes: Renan + Matheus + Nath + Bernardo</div>
+        <div class="ritual-item"><span class="ritual-arrow">→</span><strong>Pauta:</strong> fechamento do mês anterior — resultado vs meta, causa raiz dos desvios, o que muda no mês que começa</div>
+        <div class="ritual-item"><span class="ritual-arrow">→</span>Define o foco do mês: qual métrica precisa de atenção, qual time precisa de suporte, qual ajuste entra no processo</div>
+        <div class="ritual-item"><span class="ritual-arrow">→</span>A abertura do mês com dado e decisão evita que a operação entre no ciclo no escuro</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>Lógica do sistema:</strong> a cadência semanal garante execução. A mensal garante correção de rota. A trimestral garante que a estrutura, as pessoas e o processo estão dimensionados para o próximo ciclo. Os três níveis precisam coexistir para que a operação seja previsível.
+  </div>
+</div>
+
+<footer>
+  Appmax · Agenda de Gestão Comercial · Maio 2025 · Coordenação Renan
+</footer>
+
+<script>
+// Nav active state on scroll
+const sections = document.querySelectorAll('.section, .hero');
+const navLinks = document.querySelectorAll('.nav-link');
+
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 80) current = s.id;
+  });
+  navLinks.forEach(l => {
+    l.classList.remove('active');
+    if (l.getAttribute('href') === '#' + current) l.classList.add('active');
+  });
+});
+
+// Smooth scroll
+navLinks.forEach(l => {
+  l.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(l.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+</script>
+</body>
+</html>
